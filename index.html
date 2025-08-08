@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Tradição</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #d4a76a;
+            --light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--secondary);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        
+        main {
+            flex: 1;
+            padding: 2rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+        }
+        
+        /* Home Page */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .hero-img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .about {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            line-height: 1.6;
+        }
+        
+        /* Cortes Page */
+        .cuts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .cut-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .cut-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cut-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+        
+        .cut-info {
+            padding: 1rem;
+        }
+        
+        .cut-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .modal-img {
+            max-width: 100%;
+            max-height: 80vh;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        
+        /* Agendamento Page */
+        .booking-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .time-btn {
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            padding: 0.5rem;
+            text-align: center;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .time-btn:hover, .time-btn.selected {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+        
+        .submit-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .submit-btn:hover {
+            background-color: #c0955c;
+        }
+        
+        /* Contatos Page */
+        .contact-info {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            min-width: 40px;
+        }
+        
+        .contact-text a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        .contact-text a:hover {
+            text-decoration: underline;
+        }
+        
+        .map-container {
+            margin-top: 2rem;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                padding: 1rem;
+                gap: 0;
+            }
+            
+            .nav-links.show {
+                display: flex;
+            }
+            
+            .nav-links a {
+                padding: 0.75rem;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .cuts-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .time-slots {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-cut"></i>
+                <span>Barbearia Tradição</span>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="active" data-page="home">Home</a>
+                <a href="#" data-page="cortes">Cortes</a>
+                <a href="#" data-page="agendamento">Agendamento</a>
+                <a href="#" data-page="contatos">Contatos</a>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <!-- Home Page -->
+        <section class="page active" id="home">
+            <div class="hero">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f28d10d7-bcde-4e24-8613-e89fb009cc31.png" alt="Interior de barbearia clássica com cadeiras de barbeiro vintage, espelhos iluminados e detalhes em madeira escura" class="hero-img">
+                <div class="about">
+                    <h1 class="text-2xl font-bold mb-4">Nossa História</h1>
+                    <p>Fundada em 2010, a Barbearia Tradição nasceu da paixão por cortes clássicos e bem executados. Nossa missão é proporcionar mais que um corte de cabelo ou barba, mas sim uma experiência única de cuidado masculino.</p>
+                    <p class="mt-4">Com barbeiros altamente qualificados e um ambiente acolhedor, preservamos as técnicas tradicionais enquanto incorporamos as tendências modernas. Cada cliente é tratado com atenção exclusiva, garantindo sair não apenas com um visual renovado, mas também com a autoestima elevada.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Cortes Page -->
+        <section class="page" id="cortes">
+            <h1 class="text-2xl font-bold mb-6">Nossos Cortes</h1>
+            <div class="cuts-grid">
+                <div class="cut-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9f26b3e9-c5ad-42c5-bd6e-8895dba3e8c0.png" alt="Corte degradê moderno com desenhos na lateral, modelo jovem sorrindo" class="cut-img" onclick="openModal(this)">
+                    <div class="cut-info">
+                        <h3>Degradê Americano</h3>
+                        <p>Corte moderno com transição suave dos fios, ideal para quem busca um visual atualizado.</p>
+                    </div>
+                </div>
+                <div class="cut-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/14002e16-0b4c-4207-b4b7-b9a1ff80bb3c.png" alt="Corte clássico militar com laterais e superior curtos, executivo profissional" class="cut-img" onclick="openModal(this)">
+                    <div class="cut-info">
+                        <h3>Corte Militar</h3>
+                        <p>Estilo limpo e profissional, com laterais e costas mais curtas e topo levemente mais longo.</p>
+                    </div>
+                </div>
+                <div class="cut-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c70dea9f-7c4f-467b-81f7-a449bb3c5557.png" alt="Pompadour vintage com brilho de pomada, homem estiloso com óculos escuros" class="cut-img" onclick="openModal(this)">
+                    <div class="cut-info">
+                        <h3>Pompadour</h3>
+                        <p>Estilo vintage que nunca sai de moda, com volume no topo e laterais mais baixas.</p>
+                    </div>
+                </div>
+                <div class="cut-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9534064e-ecbb-4a14-88a0-9dfc0bd1e056.png" alt="Barba desenhada com linhas precisas e bigode bem cuidado, homem sorrindo" class="cut-img" onclick="openModal(this)">
+                    <div class="cut-info">
+                        <h3>Barba Desenhada</h3>
+                        <p>Serviço de desenho e manutenção de barba para manter linhas precisas e definidas.</p>
+                    </div>
+                </div>
+                <div class="cut-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cf922f88-1f85-4ca4-86bf-12b46681f626.png" alt="Corte undercut com laterais raspadas e topo comprido penteado para trás" class="cut-img" onclick="openModal(this)">
+                    <div class="cut-info">
+                        <h3>Undercut</h3>
+                        <p>Contraste acentuado entre laterais raspadas e topo mais longo para um visual ousado.</p>
+                    </div>
+                </div>
+                <div class="cut-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/59e9fdd8-c72d-44e6-8284-1bc0a071c619.png" alt="Navalha tradicional com espuma quente e toalha, barbeiro experiente em ação" class="cut-img" onclick="openModal(this)">
+                    <div class="cut-info">
+                        <h3>Navalha Tradicional</h3>
+                        <p>A arte da barbearia clássica com acabamento impecável usando técnicas tradicionais.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal" id="imageModal">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="closeModal()">&times;</span>
+                    <img src="" alt="Imagem ampliada do corte de cabelo" class="modal-img" id="modalImage" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/67619df4-4398-49cf-91b8-3cdbc8879c83.png">
+                </div>
+            </div>
+        </section>
+        
+        <!-- Agendamento Page -->
+        <section class="page" id="agendamento">
+            <h1 class="text-2xl font-bold mb-6">Agende Seu Horário</h1>
+            <div class="booking-form">
+                <div class="form-group">
+                    <label for="name">Nome:</label>
+                    <input type="text" id="name" placeholder="Seu nome completo">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefone:</label>
+                    <input type="tel" id="phone" placeholder="(XX) XXXXX-XXXX">
+                </div>
+                <div class="form-group">
+                    <label for="date">Data:</label>
+                    <input type="date" id="date" min="">
+                </div>
+                <div class="form-group">
+                    <label>Horário Disponível:</label>
+                    <div class="time-slots" id="timeSlots">
+                        <!-- Horários serão gerados dinamicamente -->
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="service">Serviço:</label>
+                    <select id="service">
+                        <option value="corte">Corte de Cabelo</option>
+                        <option value="barba">Barba</option>
+                        <option value="completo">Corte + Barba</option>
+                        <option value="pigmentacao">Pigmentação</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+                <button class="submit-btn" onclick="scheduleAppointment()">
+                    <i class="fas fa-calendar-check"></i> Agendar
+                </button>
+            </div>
+        </section>
+        
+        <!-- Contatos Page -->
+        <section class="page" id="contatos">
+            <h1 class="text-2xl font-bold mb-6">Entre em Contato</h1>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3 class="font-bold">Endereço</h3>
+                        <p>Rua da Tradição, 123 - Centro, Cidade/Estado</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3 class="font-bold">Telefone</h3>
+                        <p><a href="tel:+5511999999999">(11) 99999-9999</a></p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3 class="font-bold">Instagram</h3>
+                        <p><a href="https://instagram.com/barbeariatradicao" target="_blank">@barbeariatradicao</a></p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="far fa-clock"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3 class="font-bold">Horários</h3>
+                        <p>Segunda a Sexta: 09:00 - 19:00</p>
+                        <p>Sábado: 09:00 - 17:00</p>
+                        <p>Domingo: Fechado</p>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.075426745292!2d-46.65342658502195!3d-23.565734367638624!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8cc1596e1%3A0xe3e1f3a35b008bcf!2sPra%C3%A7a%20da%20S%C3%A9%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1620006030367!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>© 2023 Barbearia Tradição. Todos os direitos reservados.</p>
+    </footer>
+    
+    <script>
+        // Navegação entre páginas
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configura data mínima para agendamento (amanhã)
+            const dateInput = document.getElementById('date');
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            dateInput.min = tomorrow.toISOString().split('T')[0];
+            
+            // Gerar horários disponíveis
+            generateTimeSlots();
+            
+            // Menu hamburger
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            
+            hamburger.addEventListener('click', function() {
+                navLinks.classList.toggle('show');
+            });
+            
+            // Navegação entre abas
+            const navItems = document.querySelectorAll('.nav-links a');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    document.querySelectorAll('.page').forEach(page => {
+                        page.classList.remove('active');
+                    });
+                    
+                    // Add active to clicked
+                    this.classList.add('active');
+                    const pageId = this.getAttribute('data-page');
+                    document.getElementById(pageId).classList.add('active');
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('show');
+                });
+            });
+            
+            // Mudança de data no agendamento
+            dateInput.addEventListener('change', function() {
+                generateTimeSlots();
+            });
+        });
+        
+        // Modal para imagens dos cortes
+        function openModal(imgElement) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            
+            modal.style.display = 'flex';
+            modalImg.src = imgElement.src;
+            modalImg.alt = imgElement.alt;
+            
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Gera horários disponíveis
+        function generateTimeSlots() {
+            const timeSlots = document.getElementById('timeSlots');
+            timeSlots.innerHTML = '';
+            
+            const startHour = 9;
+            const endHour = 18;
+            const interval = 30; // minutos
+            
+            for (let hour = startHour; hour <= endHour; hour++) {
+                for (let minute = 0; minute < 60; minute += interval) {
+                    if (hour === endHour && minute > 0) break;
+                    
+                    const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+                    const timeBtn = document.createElement('div');
+                    timeBtn.className = 'time-btn';
+                    timeBtn.textContent = timeString;
+                    timeBtn.onclick = function() {
+                        document.querySelectorAll('.time-btn').forEach(btn => {
+                            btn.classList.remove('selected');
+                        });
+                        this.classList.add('selected');
+                    };
+                    
+                    timeSlots.appendChild(timeBtn);
+                }
+            }
+        }
+        
+        // Agendamento via WhatsApp
+        function scheduleAppointment() {
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const date = document.getElementById('date').value;
+            const service = document.getElementById('service').value;
+            const selectedTime = document.querySelector('.time-btn.selected');
+            
+            if (!name || !phone || !date || !selectedTime || !service) {
+                alert('Por favor, preencha todos os campos e selecione um horário.');
+                return;
+            }
+            
+            // Formata telefone (remove caracteres não numéricos)
+            const formattedPhone = phone.replace(/\D/g, '');
+            const time = selectedTime.textContent;
+            
+            // Mapeia serviço para nome legível
+            const serviceNames = {
+                'corte': 'Corte de Cabelo',
+                'barba': 'Barba',
+                'completo': 'Corte + Barba',
+                'pigmentacao': 'Pigmentação',
+                'outro': 'Outro serviço'
+            };
+            
+            const serviceName = serviceNames[service] || 'Serviço';
+            
+            // Formata a mensagem
+            const message = `Olá, gostaria de agendar um horário para ${serviceName}:\n\n` +
+                            `Nome: ${name}\n` +
+                            `Data: ${formatDate(date)}\n` +
+                            `Horário: ${time}\n\n` +
+                            `Por favor, confirme a disponibilidade. Obrigado!`;
+            
+            // Abre WhatsApp
+            window.open(`https://wa.me/55${formattedPhone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+        
+        // Formata data para exibição
+        function formatDate(dateString) {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const date = new Date(dateString);
+            return date.toLocaleDateString('pt-BR', options);
+        }
+        
+        // Fecha modal ao clicar fora da imagem
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+    </script>
+</body>
+</html>
+
